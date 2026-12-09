@@ -1021,6 +1021,13 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
       }
     });
   });
+  const PREFER = '';
+  const want = new URLSearchParams(location.search).get('c') || PREFER;
+  if (want && COHORT_IDS.indexOf('c' + want) >= 0 && !gid('opt-c' + want).disabled) {
+    shownId = 'c' + want;
+    const box = gid('cohortCards');
+    box.insertBefore(gid('card-' + shownId), box.firstChild);
+  }
   if (shownId === '') shownId = fallbackId;
   if (shownId !== '') selectCohort(shownId);
   if (shownId === '') {
