@@ -800,7 +800,7 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
       <!-- Email -->
       <div class="form-group">
         <label>電子郵件 <span class="req">＊</span></label>
-        <input type="email" id="f_email" placeholder="example@gmail.com" autocomplete="email" inputmode="email" required>
+        <input type="text" id="f_email" placeholder="example@gmail.com" autocomplete="email" inputmode="email" required>
       </div>
 
       <!-- ── 第二區塊：課程資訊 ── -->
@@ -943,6 +943,7 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
 <iframe name="gform_iframe" id="gform_iframe" style="display:none;"></iframe>
 
 <script>
+  const gid = (x) => document.getElementById(x);
   // ══════════════════════════════════════════════════════════
   // 報名自動關閉：到了下面這個日期（含當天），會自動關閉報名
   // 要調整關閉日期，改下面這行的日期即可（格式：西元年-月-日）
@@ -966,55 +967,55 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
     if (open) {
       isClosed = false;
       if (shownId === '') shownId = id;
-      if (nowTime >= new Date(startDate + 'T00:00:00+08:00')) document.getElementById('cs-' + id).textContent = '上課中・可報名';
+      if (nowTime >= new Date(startDate + 'T00:00:00+08:00')) gid('cs-' + id).textContent = '上課中・可報名';
       return;
     }
-    const opt = document.getElementById('opt-' + id);
+    const opt = gid('opt-' + id);
     opt.disabled = true;
     opt.style.display = 'none';
     if (ended) {
-      document.getElementById('sched-' + id).style.display = 'none';
-      document.getElementById('card-' + id).classList.add('closed');
-      document.getElementById('card-' + id).disabled = true;
-      document.getElementById('cs-' + id).textContent = '已結業';
+      gid('sched-' + id).style.display = 'none';
+      gid('card-' + id).classList.add('closed');
+      gid('card-' + id).disabled = true;
+      gid('cs-' + id).textContent = '已結業';
       return;
     }
-    document.getElementById('card-' + id).classList.add('closed');
-    document.getElementById('card-' + id).disabled = true;
-    document.getElementById('cs-' + id).textContent = '上課中・已截止';
+    gid('card-' + id).classList.add('closed');
+    gid('card-' + id).disabled = true;
+    gid('cs-' + id).textContent = '上課中・已截止';
     if (fallbackId === '') fallbackId = id;
   };
   setupCohort('c1210', '2026-12-24', '2027-01-14', '2026-12-10');
   setupCohort('c0104', '2027-01-18', '2027-01-25', '2027-01-04');
   const selectCohort = id => {
     COHORT_IDS.forEach(x => {
-      const t = document.getElementById('sched-' + x);
-      const card = document.getElementById('card-' + x);
+      const t = gid('sched-' + x);
+      const card = gid('card-' + x);
       card.classList.remove('active');
       t.style.display = 'none';
     });
-    document.getElementById('card-' + id).classList.add('active');
-    document.getElementById('sched-' + id).style.display = 'table';
-    const opt = document.getElementById('opt-' + id);
-    if (!opt.disabled) document.getElementById('f_class').value = opt.value;
+    gid('card-' + id).classList.add('active');
+    gid('sched-' + id).style.display = 'table';
+    const opt = gid('opt-' + id);
+    if (!opt.disabled) gid('f_class').value = opt.value;
   };
   // 班別點選統計：每次瀏覽同一班只記一次（點過的卡片加上 tracked 標記）
   const trackCohort = id => {
-    const card = document.getElementById('card-' + id);
+    const card = gid('card-' + id);
     if (card.closest('.tracked')) return;
     card.classList.add('tracked');
     fetch(window.__cnt + '?' + 'page=click-mobile-fixed-' + id, { mode: 'no-cors' }).catch(() => {});
   };
   COHORT_IDS.forEach(x => {
-    document.getElementById('card-' + x).addEventListener('click', () => {
+    gid('card-' + x).addEventListener('click', () => {
       selectCohort(x);
       trackCohort(x);
     });
   });
-  document.getElementById('f_class').addEventListener('change', () => {
-    const v = document.getElementById('f_class').value;
+  gid('f_class').addEventListener('change', () => {
+    const v = gid('f_class').value;
     COHORT_IDS.forEach(x => {
-      if (document.getElementById('opt-' + x).value === v) {
+      if (gid('opt-' + x).value === v) {
         selectCohort(x);
         trackCohort(x);
       }
@@ -1023,12 +1024,12 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
   if (shownId === '') shownId = fallbackId;
   if (shownId !== '') selectCohort(shownId);
   if (shownId === '') {
-    document.getElementById('noCohort').style.display = 'block';
+    gid('noCohort').style.display = 'block';
   }
 
   if (isClosed) {
-    document.getElementById('regFormWrap').style.display = 'none';
-    document.getElementById('registrationClosedNotice').style.display = 'block';
+    gid('regFormWrap').style.display = 'none';
+    gid('registrationClosedNotice').style.display = 'block';
     // 一併隱藏頁首與底部的立即報名按鈕
     document.querySelectorAll('.header-cta, .floating-cta').forEach(el => {
       el.style.display = 'none';
@@ -1052,7 +1053,7 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
 
   // ── Form submit ──
   let hasSubmittedOnce = false;
-  document.getElementById('regForm').addEventListener('submit', function(e) {
+  gid('regForm').addEventListener('submit', function(e) {
     e.preventDefault();
 
     if (hasSubmittedOnce) {
@@ -1064,12 +1065,12 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
       if (!proceed) return;
     }
 
-    const btn = document.getElementById('submitBtn');
-    const msg = document.getElementById('formMsg');
+    const btn = gid('submitBtn');
+    const msg = gid('formMsg');
 
     // 蜜罐檢查：這欄真人看不到，若有值代表是機器人自動填表
     // 不直接告知偵測到機器人，假裝送出成功，避免機器人針對性調整規避
-    const honeypot = document.getElementById('f_website').value.trim();
+    const honeypot = gid('f_website').value.trim();
     if (honeypot !== '') {
       btn.disabled = true;
       btn.textContent = '✓ 報名已送出';
@@ -1091,12 +1092,13 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
 
 
     // 手動驗證必填欄位
-    const name  = document.getElementById('f_name').value.trim();
-    const phone = document.getElementById('f_phone').value.trim();
-    const email = document.getElementById('f_email').value.trim();
-    const cls   = document.getElementById('f_class').value;
-    const type  = document.getElementById('f_type').value;
-    const pay   = document.getElementById('f_pay').value;
+    const name  = gid('f_name').value.trim();
+    const phone = gid('f_phone').value.trim();
+    const email = gid('f_email').value.normalize('NFKC').split('。').join('.').split(' ').join('').trim();
+    gid('f_email').value = email;
+    const cls   = gid('f_class').value;
+    const type  = gid('f_type').value;
+    const pay   = gid('f_pay').value;
 
     // gather checkbox values
     const sourceVal = document.querySelector('input[name="source"]:checked');
@@ -1105,6 +1107,7 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
     if (!name)  { msg.textContent = '請填寫姓名。'; msg.style.color = '#b05050'; return; }
     if (!phone) { msg.textContent = '請填寫手機號碼。'; msg.style.color = '#b05050'; return; }
     if (!email) { msg.textContent = '請填寫電子郵件。'; msg.style.color = '#b05050'; return; }
+    if (email.indexOf('@') < 1 || email.lastIndexOf('.') < email.indexOf('@')) { msg.textContent = 'Email 格式不對，請檢查 @ 和 .（半形）'; msg.style.color = '#b05050'; return; }
     if (!cls)   { msg.textContent = '請選擇報名班別。'; msg.style.color = '#b05050'; return; }
     if (!type)  { msg.textContent = '請選擇報名身份。'; msg.style.color = '#b05050'; return; }
     if (!pay)   { msg.textContent = '請選擇繳費方式。'; msg.style.color = '#b05050'; return; }
@@ -1115,13 +1118,13 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
     const ACTION  = `https://docs.google.com/forms/d/e/${FORM_ID}/formResponse`;
 
     const fd = new FormData();
-    fd.append('entry.1712087723', document.getElementById('f_name').value.trim());
-    fd.append('entry.113190906',  document.getElementById('f_phone').value.trim());
-    fd.append('entry.342564936',  document.getElementById('f_line').value.trim());
-    fd.append('entry.1094710380', document.getElementById('f_email').value.trim());
-    fd.append('entry.1793277311', document.getElementById('f_class').value);
-    fd.append('entry.1234029283', document.getElementById('f_type').value);
-    fd.append('entry.1453552635', document.getElementById('f_pay').value);
+    fd.append('entry.1712087723', gid('f_name').value.trim());
+    fd.append('entry.113190906',  gid('f_phone').value.trim());
+    fd.append('entry.342564936',  gid('f_line').value.trim());
+    fd.append('entry.1094710380', gid('f_email').value.trim());
+    fd.append('entry.1793277311', gid('f_class').value);
+    fd.append('entry.1234029283', gid('f_type').value);
+    fd.append('entry.1453552635', gid('f_pay').value);
     const SRC_OK = ['臉書', 'ＩＧ', '脆', 'google搜尋', '朋友介紹', '路過', '詢問 AI', '其它'];
     let extraNote = '';
     if (sourceVal) {
@@ -1134,7 +1137,7 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
       if (CAM_OK.indexOf(cameraVal.value) >= 0) fd.append('entry.670835952', cameraVal.value);
       else extraNote = extraNote + '［相機：' + cameraVal.value + '］';
     }
-    fd.append('entry.130299036',  (document.getElementById('f_note').value.trim() + ' ' + extraNote).trim());
+    fd.append('entry.130299036',  (gid('f_note').value.trim() + ' ' + extraNote).trim());
 
     btn.disabled = true;
     btn.textContent = '送出中…';
@@ -1151,7 +1154,7 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
 
       // 回報 Lead 轉換事件給 Meta Pixel（若像素未載入則略過，不影響報名流程）
       if (typeof fbq === 'function') {
-        fbq('track', 'Lead', { content_name: '手機基礎班 ' + document.getElementById('f_class').value });
+        fbq('track', 'Lead', { content_name: '手機基礎班 ' + gid('f_class').value });
       }
 
       // 回報轉換事件給 Google Ads（若 gtag 未載入則略過，不影響報名流程）
@@ -1164,37 +1167,37 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
       }
 
       // 組成功畫面的摘要內容
-      const classSel = document.getElementById('f_class');
-      const typeSel = document.getElementById('f_type');
-      const paySel = document.getElementById('f_pay');
+      const classSel = gid('f_class');
+      const typeSel = gid('f_type');
+      const paySel = gid('f_pay');
       const classText = classSel ? (classSel.options[classSel.selectedIndex]?.textContent || '') : '';
       let firstText = '將另行通知';
-      if (document.getElementById('f_class').value === document.getElementById('opt-c1210').value) firstText = '12/10（四）10:00–12:00';
-      if (document.getElementById('f_class').value === document.getElementById('opt-c0104').value) firstText = '01/04（一）19:30–21:30';
-      const flEl = document.getElementById('firstLesson');
+      if (gid('f_class').value === gid('opt-c1210').value) firstText = '12/10（四）10:00–12:00';
+      if (gid('f_class').value === gid('opt-c0104').value) firstText = '01/04（一）19:30–21:30';
+      const flEl = gid('firstLesson');
       if (flEl) flEl.textContent = firstText;
       const typeText = typeSel ? (typeSel.options[typeSel.selectedIndex]?.textContent || '') : '';
       const payText = paySel ? (paySel.options[paySel.selectedIndex]?.textContent || '') : '';
-      const noteEl = document.getElementById('f_note');
+      const noteEl = gid('f_note');
       const rows = [
-        ['姓　名', document.getElementById('f_name').value.trim()],
-        ['手機號碼', document.getElementById('f_phone').value.trim()],
-        ['電子郵件', document.getElementById('f_email').value.trim()],
+        ['姓　名', gid('f_name').value.trim()],
+        ['手機號碼', gid('f_phone').value.trim()],
+        ['電子郵件', gid('f_email').value.trim()],
         ['報名班別', classText],
         ['報名身份', typeText],
         ['繳費方式', payText],
         ['備　註', noteEl ? noteEl.value.trim() : ''],
       ];
-      const summaryEl = document.getElementById('successSummary');
+      const summaryEl = gid('successSummary');
       summaryEl.innerHTML = rows
         .filter(r => r[1])
         .map(r => `<div class="success-summary-row"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`)
         .join('');
 
       // 切換顯示：隱藏表單、顯示成功畫面（保留原本填寫的資料，不清空，方便返回修改）
-      document.getElementById('regFormWrap').style.display = 'none';
-      document.getElementById('successScreen').classList.add('visible');
-      document.getElementById('successScreen').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      gid('regFormWrap').style.display = 'none';
+      gid('successScreen').classList.add('visible');
+      gid('successScreen').scrollIntoView({ behavior: 'smooth', block: 'start' });
 
       btn.disabled = false;
       btn.textContent = '送出報名';
@@ -1207,9 +1210,9 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
     });
   });
   // ── 返回修改資料 ──
-  document.getElementById('backToFormBtn').addEventListener('click', function() {
-    document.getElementById('successScreen').classList.remove('visible');
-    document.getElementById('regFormWrap').style.display = '';
+  gid('backToFormBtn').addEventListener('click', function() {
+    gid('successScreen').classList.remove('visible');
+    gid('regFormWrap').style.display = '';
   });
 </script>
 

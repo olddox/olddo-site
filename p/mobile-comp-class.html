@@ -784,7 +784,7 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
       <!-- Email -->
       <div class="form-group">
         <label>電子郵件 <span class="req">＊</span></label>
-        <input type="email" id="f_email" placeholder="example@gmail.com" autocomplete="email" inputmode="email" required>
+        <input type="text" id="f_email" placeholder="example@gmail.com" autocomplete="email" inputmode="email" required>
       </div>
 
       <!-- ── 第二區塊：課程資訊 ── -->
@@ -1078,7 +1078,8 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
     // 手動驗證必填欄位
     const name  = document.getElementById('f_name').value.trim();
     const phone = document.getElementById('f_phone').value.trim();
-    const email = document.getElementById('f_email').value.trim();
+    const email = document.getElementById('f_email').value.normalize('NFKC').split('。').join('.').split(' ').join('').trim();
+    document.getElementById('f_email').value = email;
     const cls   = document.getElementById('f_class').value;
     const type  = document.getElementById('f_type').value;
     const pay   = document.getElementById('f_pay').value;
@@ -1090,6 +1091,7 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
     if (!name)  { msg.textContent = '請填寫姓名。'; msg.style.color = '#b05050'; return; }
     if (!phone) { msg.textContent = '請填寫手機號碼。'; msg.style.color = '#b05050'; return; }
     if (!email) { msg.textContent = '請填寫電子郵件。'; msg.style.color = '#b05050'; return; }
+    if (email.indexOf('@') < 1 || email.lastIndexOf('.') < email.indexOf('@')) { msg.textContent = 'Email 格式不對，請檢查 @ 和 .（半形）'; msg.style.color = '#b05050'; return; }
     if (!cls)   { msg.textContent = '請選擇報名班別。'; msg.style.color = '#b05050'; return; }
     if (!type)  { msg.textContent = '請選擇報名身份。'; msg.style.color = '#b05050'; return; }
     if (!pay)   { msg.textContent = '請選擇繳費方式。'; msg.style.color = '#b05050'; return; }

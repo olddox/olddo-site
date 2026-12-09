@@ -803,7 +803,7 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
       <!-- Email -->
       <div class="form-group">
         <label>電子郵件 <span class="req">＊</span></label>
-        <input type="email" id="f_email" placeholder="example@gmail.com" autocomplete="email" inputmode="email" required>
+        <input type="text" id="f_email" placeholder="example@gmail.com" autocomplete="email" inputmode="email" required>
       </div>
 
       <!-- ── 第二區塊：課程資訊 ── -->
@@ -1103,6 +1103,9 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
     const sourceVal = document.querySelector('input[name="source"]:checked');
 
     // build FormData
+    const emEl = document.getElementById('f_email');
+    emEl.value = emEl.value.normalize('NFKC').split('。').join('.').split(' ').join('').trim();
+    if (emEl.value.indexOf('@') < 1 || emEl.value.lastIndexOf('.') < emEl.value.indexOf('@')) { msg.textContent = 'Email 格式不對，請檢查 @ 和 .（半形）'; msg.style.color = '#b05050'; return; }
     const FORM_ID = '1FAIpQLSfrBcKjlA_PF_FBPiD0JXtQwY0n1oPO6JGQxPDFNQEfmAljLA';
     const ACTION  = `https://docs.google.com/forms/d/e/${FORM_ID}/formResponse`;
 
