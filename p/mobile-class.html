@@ -967,7 +967,7 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
     if (open) {
       isClosed = false;
       if (shownId === '') shownId = id;
-      if (nowTime >= new Date(startDate + 'T00:00:00+08:00')) gid('cs-' + id).textContent = '上課中・可報名';
+      if (nowTime >= new Date(startDate + 'T00:00:00+08:00')) gid('cs-' + id).textContent = '已開課・仍可報名';
       return;
     }
     const opt = gid('opt-' + id);
