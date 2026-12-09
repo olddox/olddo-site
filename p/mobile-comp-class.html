@@ -641,7 +641,7 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
       ＊ 室內課與外拍時間以上表為準，外拍集合地點於室內課通知<br>
       ＊ 以上為預定安排，實際日期可能依天候、場地調整，異動將另行通知
     </div>
-    <a href="mobile-class.html?v=1209" style="display:block; margin-top:24px; padding:16px 18px; border:1px solid var(--accent-light); background:var(--warm-white); color:var(--accent); font-size:15px; font-weight:600; text-align:center; text-decoration:none; letter-spacing:1px;">還沒學過基礎？先看手機攝影基礎班 →</a>
+    <a href="mobile-class.html" style="display:block; margin-top:24px; padding:16px 18px; border:1px solid var(--accent-light); background:var(--warm-white); color:var(--accent); font-size:15px; font-weight:600; text-align:center; text-decoration:none; letter-spacing:1px;">還沒學過基礎？先看手機攝影基礎班 →</a>
   </section>
 
   <!-- NOTES -->
@@ -1078,7 +1078,14 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
     // 手動驗證必填欄位
     const name  = document.getElementById('f_name').value.trim();
     const phone = document.getElementById('f_phone').value.trim();
-    const email = document.getElementById('f_email').value.normalize('NFKC').split('。').join('.').split(' ').join('').trim();
+    const cleanEmail = (v) => {
+      const ok = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@._-+';
+      const raw = v.normalize('NFKC').split('。').join('.');
+      let out = '';
+      for (let i = 0; i < raw.length; i++) { if (ok.indexOf(raw[i]) >= 0) out = out + raw[i]; }
+      return out;
+    };
+    const email = cleanEmail(document.getElementById('f_email').value);
     document.getElementById('f_email').value = email;
     const cls   = document.getElementById('f_class').value;
     const type  = document.getElementById('f_type').value;

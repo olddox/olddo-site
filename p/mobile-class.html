@@ -657,7 +657,7 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
       ＊ 各班室內課與外拍時間以上表為準，外拍集合地點於室內課通知<br>
       ＊ 以上為預定安排，實際日期可能依天候、場地調整，異動將另行通知
     </div>
-    <a href="mobile-comp-class.html?v=1209" style="display:block;margin-top:24px;padding:16px;border:1px solid var(--accent-light);color:var(--accent);font-weight:600;text-align:center">上完基礎班？下一步：手機進階構圖班 →</a>
+    <a href="mobile-comp-class.html" style="display:block;margin-top:24px;padding:16px;border:1px solid var(--accent-light);color:var(--accent);font-weight:600;text-align:center">上完基礎班？下一步：手機進階構圖班 →</a>
   </section>
 
   <!-- NOTES -->
@@ -1094,7 +1094,14 @@ src="https://www.facebook.com/tr?id=391072592949741&ev=PageView&noscript=1"
     // 手動驗證必填欄位
     const name  = gid('f_name').value.trim();
     const phone = gid('f_phone').value.trim();
-    const email = gid('f_email').value.normalize('NFKC').split('。').join('.').split(' ').join('').trim();
+    const cleanEmail = (v) => {
+      const ok = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789@._-+';
+      const raw = v.normalize('NFKC').split('。').join('.');
+      let out = '';
+      for (let i = 0; i < raw.length; i++) { if (ok.indexOf(raw[i]) >= 0) out = out + raw[i]; }
+      return out;
+    };
+    const email = cleanEmail(gid('f_email').value);
     gid('f_email').value = email;
     const cls   = gid('f_class').value;
     const type  = gid('f_type').value;
